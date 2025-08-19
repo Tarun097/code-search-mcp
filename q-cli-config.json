@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "code-search": {
+      "command": "/home/tarunkumar/repos/code-search-mcp/venv/bin/python",
+      "args": ["/home/tarunkumar/repos/code-search-mcp/mcp_server.py"],
+      "cwd": "/home/tarunkumar/repos/code-search-mcp",
+      "env": {
+        "PYTHONPATH": "/home/tarunkumar/repos/code-search-mcp"
+      }
+    }
+  }
+}
