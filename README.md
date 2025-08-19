@@ -45,11 +45,26 @@ python indexer.py --list
 
 ### 3. Start MCP Server
 
+**If this is your first time or after cleanup:**
 ```bash
-# Start the server
-./start_server.sh
-# or
+# Run quick setup to create virtual environment and install dependencies
+./quick_start.sh
+```
+
+**To start the server:**
+```bash
+# Start the server (recommended)
 ./start_server_simple.sh
+
+# Alternative startup script
+./start_server.sh
+```
+
+**Manual startup (if needed):**
+```bash
+# Activate environment and start manually
+source venv/bin/activate
+python mcp_server.py
 ```
 
 ### 4. Configure Amazon Q CLI
@@ -168,6 +183,31 @@ Once configured, you can ask Amazon Q CLI questions like:
 
 ## Troubleshooting
 
+### Starting After Git Clone or Cleanup
+
+If you've just cloned the repository or cleaned up the environment:
+
+1. **Run quick setup:**
+   ```bash
+   ./quick_start.sh
+   ```
+
+2. **Index your repositories:**
+   ```bash
+   source venv/bin/activate
+   python indexer.py --repo-path /path/to/your/repo --repo-name repo-name
+   ```
+
+3. **Start the MCP server:**
+   ```bash
+   ./start_server_simple.sh
+   ```
+
+4. **Configure Q CLI (if not done before):**
+   ```bash
+   qchat mcp add --name code-search --command $(pwd)/venv/bin/python --args $(pwd)/mcp_server.py
+   ```
+
 ### MCP Server Not Loading
 1. Check if the server is running: `ps aux | grep mcp_server`
 2. Verify Q CLI configuration: `qchat mcp list`
@@ -210,6 +250,43 @@ Modify the `chunk_size` parameter in `CodeIndexer` class initialization.
 ## License
 
 This project is owned by Saviynt, Inc. All rights reserved.
+
+## Quick Reference
+
+### Essential Commands
+
+```bash
+# Setup (first time or after cleanup)
+./quick_start.sh
+
+# Index a repository
+source venv/bin/activate
+python indexer.py --repo-path /path/to/repo --repo-name repo-name
+
+# List indexed repositories
+python indexer.py --list
+
+# Start MCP server
+./start_server_simple.sh
+
+# Configure Q CLI
+qchat mcp add --name code-search --command $(pwd)/venv/bin/python --args $(pwd)/mcp_server.py
+
+# Check Q CLI configuration
+qchat mcp list
+```
+
+### File Structure After Setup
+
+```
+code-search-mcp/
+├── venv/                   # Virtual environment (created by quick_start.sh)
+├── chroma_db/             # Vector database (created when indexing)
+├── mcp_server.py          # Main MCP server
+├── indexer.py             # Repository indexer
+├── start_server_simple.sh # Server startup script
+└── README.md              # This file
+```
 
 ## Support
 
